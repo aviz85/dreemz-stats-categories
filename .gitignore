@@ -46,10 +46,10 @@ dreams_faiss_metadata.json
 
 # Node modules (if any)
 node_modules/
+frontend/node_modules/
 
-# Build directories
-frontend/
-static/
+# Build directories (exclude built bundle but allow source)
+static/bundle.js
 
 # Transfer scripts and commands
 contabo_transfer_commands.txt
