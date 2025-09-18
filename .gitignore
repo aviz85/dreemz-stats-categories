@@ -24,38 +24,31 @@ share/python-wheels/
 MANIFEST
 
 # Virtual environment
+.venv/
 venv/
 env/
 ENV/
 
 # Environment variables
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
 
-# Database files
+# Node modules
+node_modules/
+frontend/node_modules/
+
+# Database files (excluded due to size - transfer manually)
 *.db
 *.sqlite
 *.sqlite3
 
-# FAISS index files
+# FAISS index files (excluded due to size - transfer manually)
 *.faiss
 dreams_faiss_metadata.json
 
-# Node modules (if any)
-node_modules/
-frontend/node_modules/
-
-# Build directories (exclude built bundle but allow source)
-static/bundle.js
-
-# Transfer scripts and commands
-contabo_transfer_commands.txt
-quick_contabo_transfer.sh
-transfer_large_files.sh
-verify_vps_files.sh
+# Logs and temporary files
+*.log
+*.tmp
+processing_log.txt
 
 # IDE
 .vscode/
@@ -66,3 +59,37 @@ verify_vps_files.sh
 # OS
 .DS_Store
 Thumbs.db
+
+# Development and test files (kept clean)
+test_*.py
+debug_*.py
+*_test.py
+run_*.py
+step*.py
+analyze_*.py
+monitor_*.py
+process_*.py
+validate_*.py
+auto_*.py
+fix_*.py
+clean_*.py
+check_*.py
+simple_*.py
+*_checkpoint.json
+*_batch_*.json
+normalized_dreams.json
+grouped_dreams.json
+groups.json
+groups_with_taxonomy.json
+dream_groups.json
+cleaned_dreams_for_embedding.json
+post_analysis_results.json
+
+# Shell scripts (development)
+*.sh
+!deploy.sh
+
+# Data files
+*.tsv
+*.csv
+*.sql
