@@ -57,9 +57,6 @@ quick_contabo_transfer.sh
 transfer_large_files.sh
 verify_vps_files.sh
 
-# Dependencies
-requirements.txt
-
 # IDE
 .vscode/
 .idea/

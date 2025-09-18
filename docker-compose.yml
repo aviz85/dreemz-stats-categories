@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  dream-analytics:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_DEBUG=False
+    env_file:
+      - .env
+    volumes:
+      # Mount data files if they exist locally
+      - ./dreams_complete.db:/app/dreams_complete.db:ro
+      - ./dreams_faiss_index.faiss:/app/dreams_faiss_index.faiss:ro
+      - ./dreams_faiss_metadata.json:/app/dreams_faiss_metadata.json:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # Optional: Redis for caching (uncomment if needed)
+  # redis:
+  #   image: redis:7-alpine
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+  #   restart: unless-stopped
+
+# volumes:
+#   redis_data:

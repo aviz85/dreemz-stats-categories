@@ -1,0 +1,9 @@
+Flask>=2.3.0
+Flask-HTTPAuth>=4.8.0
+flask-cors>=4.0.0
+python-dotenv>=1.0.0
+numpy>=1.24.0
+faiss-cpu>=1.7.0
+gunicorn>=21.0.0
+Werkzeug>=2.3.0
+groq>=0.4.0
